@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Campus Pass</string>
+
+    <!-- Login -->
+    <string name="login_brand">CampusPass</string>
+    <string name="login_tagline">Free tickets for campus events, ready at the gate.</string>
+    <string name="login_heading">Log in</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Log in</string>
+    <string name="login_create_account">Create an account</string>
+    <string name="login_logging_in">Logging in</string>
+
+    <string name="login_error_empty">Enter your email and password.</string>
+    <string name="login_error_wrong_credentials">Wrong email or password. Please try again.</string>
+    <string name="login_error_no_internet">No internet connection. Check your connection and try again.</string>
+    <string name="login_error_server">Something went wrong on our side. Please try again later.</string>
+
+    <!-- Destinations (placeholders for now) -->
+    <string name="events_title">Events</string>
+    <string name="organiser_home_title">Organiser home</string>
+    <string name="register_title">Create an account</string>
+</resources>
