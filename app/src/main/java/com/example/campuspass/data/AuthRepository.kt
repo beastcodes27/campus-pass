@@ -2,12 +2,13 @@ package com.example.campuspass.data
 
 import com.example.campuspass.data.local.SessionStore
 import com.example.campuspass.data.remote.AuthApi
+import com.example.campuspass.data.remote.LoginResponse
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 import java.io.IOException
 
-enum class Role {
-    Student, Organiser;
+enum class Role(val apiValue: String) {
+    Student("student"), Organiser("organiser");
 
     companion object {
         fun fromApi(value: String): Role? = when (value.trim().lowercase()) {
@@ -25,19 +26,21 @@ sealed interface LoginResult {
     data object ServerError : LoginResult
 }
 
+sealed interface RegisterResult {
+    data class Success(val role: Role) : RegisterResult
+    data object EmailTaken : RegisterResult
+    data object Invalid : RegisterResult
+    data object NoInternet : RegisterResult
+    data object ServerError : RegisterResult
+}
+
 class AuthRepository(
     private val api: AuthApi,
     private val sessionStore: SessionStore,
 ) {
     suspend fun login(email: String, password: String): LoginResult = try {
-        val response = api.login(email, password)
-        val role = Role.fromApi(response.role)
-        if (role == null || response.token.isBlank()) {
-            LoginResult.ServerError
-        } else {
-            sessionStore.save(response.token, role)
-            LoginResult.Success(role)
-        }
+        val role = saveSession(api.login(email, password))
+        if (role == null) LoginResult.ServerError else LoginResult.Success(role)
     } catch (e: CancellationException) {
         throw e
     } catch (e: HttpException) {
@@ -50,5 +53,30 @@ class AuthRepository(
         LoginResult.ServerError
     }
 
+    suspend fun register(name: String, email: String, password: String, role: Role): RegisterResult = try {
+        val savedRole = saveSession(api.register(name, email, password, role.apiValue))
+        if (savedRole == null) RegisterResult.ServerError else RegisterResult.Success(savedRole)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: HttpException) {
+        when (e.code()) {
+            409 -> RegisterResult.EmailTaken
+            400 -> RegisterResult.Invalid
+            else -> RegisterResult.ServerError
+        }
+    } catch (e: IOException) {
+        RegisterResult.NoInternet
+    } catch (e: Exception) {
+        RegisterResult.ServerError
+    }
+
     suspend fun logout() = sessionStore.clear()
+
+    /** Saves token + role; returns null if the server's answer is unusable. */
+    private suspend fun saveSession(response: LoginResponse): Role? {
+        val role = Role.fromApi(response.role) ?: return null
+        if (response.token.isBlank()) return null
+        sessionStore.save(response.token, role)
+        return role
+    }
 }

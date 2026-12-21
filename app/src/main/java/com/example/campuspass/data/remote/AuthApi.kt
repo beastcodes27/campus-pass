@@ -19,4 +19,14 @@ interface AuthApi {
         @Field("email") email: String,
         @Field("password") password: String,
     ): LoginResponse
+
+    /** 201 → [LoginResponse] (the new user is logged in); 409 → email already registered. */
+    @FormUrlEncoded
+    @POST("register.php")
+    suspend fun register(
+        @Field("name") name: String,
+        @Field("email") email: String,
+        @Field("password") password: String,
+        @Field("role") role: String,
+    ): LoginResponse
 }

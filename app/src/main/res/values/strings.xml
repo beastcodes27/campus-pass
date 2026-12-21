@@ -9,15 +9,32 @@
     <string name="login_password">Password</string>
     <string name="login_button">Log in</string>
     <string name="login_create_account">Create an account</string>
-    <string name="login_logging_in">Logging in</string>
+    <string name="auth_loading">Please wait</string>
 
     <string name="login_error_empty">Enter your email and password.</string>
     <string name="login_error_wrong_credentials">Wrong email or password. Please try again.</string>
     <string name="login_error_no_internet">No internet connection. Check your connection and try again.</string>
     <string name="login_error_server">Something went wrong on our side. Please try again later.</string>
 
+    <!-- Create account -->
+    <string name="register_heading">Create an account</string>
+    <string name="register_name">Full name</string>
+    <string name="register_password_hint">Password (at least %1$d characters)</string>
+    <string name="register_confirm_password">Confirm password</string>
+    <string name="register_role_label">I am a</string>
+    <string name="register_role_student">Student</string>
+    <string name="register_role_organiser">Organiser</string>
+    <string name="register_button">Create account</string>
+    <string name="register_have_account">Already have an account?</string>
+
+    <string name="register_error_empty">Fill in all the fields.</string>
+    <string name="register_error_email">Enter a valid email address.</string>
+    <string name="register_error_short_password">Password must be at least 8 characters.</string>
+    <string name="register_error_mismatch">Passwords do not match.</string>
+    <string name="register_error_email_taken">An account with this email already exists. Try logging in.</string>
+    <string name="register_error_rejected">Some details were not accepted. Check them and try again.</string>
+
     <!-- Destinations (placeholders for now) -->
     <string name="events_title">Events</string>
     <string name="organiser_home_title">Organiser home</string>
-    <string name="register_title">Create an account</string>
 </resources>
