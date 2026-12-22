@@ -19,6 +19,7 @@ import com.example.campuspass.ui.home.PlaceholderScreen
 import com.example.campuspass.ui.login.LoginScreen
 import com.example.campuspass.ui.register.RegisterScreen
 import com.example.campuspass.ui.tickets.MyTicketsScreen
+import com.example.campuspass.ui.tickets.TicketScreen
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
@@ -28,6 +29,7 @@ import kotlinx.serialization.Serializable
 @Serializable object EventsRoute
 @Serializable object MyTicketsRoute
 @Serializable data class EventDetailsRoute(val eventId: Int)
+@Serializable data class TicketRoute(val code: String)
 @Serializable object OrganiserHomeRoute
 
 /** Opens the role's home and clears Login/Register, so Back leaves the app. */
@@ -97,11 +99,25 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             )
         }
         composable<MyTicketsRoute> {
-            MyTicketsScreen(onTabSelected = { tab -> navController.navigateToTab(tab) })
+            MyTicketsScreen(
+                onTicketClick = { code -> navController.navigate(TicketRoute(code)) },
+                onTabSelected = { tab -> navController.navigateToTab(tab) },
+            )
         }
         composable<EventDetailsRoute> {
             // The id travels in the route; EventDetailsViewModel reads it from SavedStateHandle.
-            EventDetailsScreen(onBack = { navController.popBackStack() })
+            EventDetailsScreen(
+                onBack = { navController.popBackStack() },
+                // Replace details with the ticket, so Back from the ticket returns to the events list.
+                onTicketBooked = { code ->
+                    navController.navigate(TicketRoute(code)) {
+                        popUpTo<EventDetailsRoute> { inclusive = true }
+                    }
+                },
+            )
+        }
+        composable<TicketRoute> {
+            TicketScreen(onBack = { navController.popBackStack() })
         }
         composable<OrganiserHomeRoute> { PlaceholderScreen(R.string.organiser_home_title) }
     }

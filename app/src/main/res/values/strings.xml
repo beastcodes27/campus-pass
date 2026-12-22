@@ -55,6 +55,19 @@
     <string name="details_not_found_body">It may have been cancelled or removed.</string>
     <string name="details_back_to_events">Back to events</string>
 
+    <!-- Booking -->
+    <string name="details_book">Book ticket</string>
+    <string name="details_sold_out">Sold out</string>
+
+    <!-- My tickets -->
+    <string name="tickets_title">My tickets</string>
+    <string name="tickets_show_qr">Show QR code</string>
+    <string name="tickets_offline_note">Saved on this phone. They open without internet.</string>
+    <string name="tickets_empty_title">No tickets yet</string>
+    <string name="tickets_empty_body">Book a free ticket for any event and it will be saved here.</string>
+    <string name="tickets_browse_events">Browse events</string>
+    <string name="ticket_qr_coming">QR code coming soon · ticket code</string>
+
     <!-- Destinations (placeholders for now) -->
     <string name="organiser_home_title">Organiser home</string>
 </resources>

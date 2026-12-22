@@ -26,12 +26,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -42,22 +45,42 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.campuspass.R
 import com.example.campuspass.ui.common.StatusBarIcons
 import com.example.campuspass.ui.login.AuthColors
+import com.example.campuspass.ui.login.AuthErrorText
 
 /** Opened with only the event id (in the route); the ViewModel loads the rest. */
 @Composable
 fun EventDetailsScreen(
     onBack: () -> Unit,
+    onTicketBooked: (code: String) -> Unit,
     viewModel: EventDetailsViewModel = viewModel(factory = EventDetailsViewModel.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    EventDetailsContent(state = state, onBack = onBack, onRetry = viewModel::load)
+    val booking by viewModel.booking.collectAsStateWithLifecycle()
+
+    // One-shot: the ticket is saved in Room, now open it.
+    LaunchedEffect(booking.bookedCode) {
+        booking.bookedCode?.let { code ->
+            onTicketBooked(code)
+            viewModel.onTicketOpened()
+        }
+    }
+
+    EventDetailsContent(
+        state = state,
+        booking = booking,
+        onBack = onBack,
+        onRetry = viewModel::load,
+        onBook = viewModel::book,
+    )
 }
 
 @Composable
 fun EventDetailsContent(
     state: EventDetailsUiState,
+    booking: BookingUiState,
     onBack: () -> Unit,
     onRetry: () -> Unit,
+    onBook: () -> Unit,
 ) {
     StatusBarIcons(darkIcons = true)
     Column(
@@ -92,7 +115,10 @@ fun EventDetailsContent(
                     action = stringResource(R.string.events_retry),
                     onAction = onRetry,
                 )
-                is EventDetailsUiState.Content -> EventDetailsBody(state.event)
+                is EventDetailsUiState.Content -> Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f)) { EventDetailsBody(state.event) }
+                    BookBar(booking = booking, onBook = onBook)
+                }
             }
         }
     }
@@ -104,7 +130,6 @@ private fun EventDetailsBody(event: EventDetailsUi) {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .navigationBarsPadding()
             .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
     ) {
         // Date block + title
@@ -161,6 +186,52 @@ private fun EventDetailsBody(event: EventDetailsUi) {
             fontSize = 15.sp,
             lineHeight = 22.sp,
         )
+    }
+}
+
+/** Pinned at the bottom: "Book ticket", a spinner while booking, or a disabled "Sold out". */
+@Composable
+private fun BookBar(booking: BookingUiState, onBook: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(Color.White)
+            .navigationBarsPadding()
+            .padding(horizontal = 20.dp, vertical = 14.dp)
+    ) {
+        booking.error?.let {
+            AuthErrorText(stringResource(it.messageRes))
+            Spacer(Modifier.height(10.dp))
+        }
+        Button(
+            onClick = onBook,
+            enabled = !booking.isBooking && !booking.isSoldOut,
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = AuthColors.Blue,
+                contentColor = Color.White,
+                disabledContainerColor = if (booking.isSoldOut) Color(0xFFE4E7EF) else AuthColors.Blue.copy(alpha = 0.5f),
+                disabledContentColor = if (booking.isSoldOut) SubtleInk else Color.White,
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+        ) {
+            when {
+                booking.isBooking -> {
+                    val description = stringResource(R.string.auth_loading)
+                    CircularProgressIndicator(
+                        color = Color.White,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier
+                            .size(22.dp)
+                            .semantics { contentDescription = description },
+                    )
+                }
+                booking.isSoldOut -> Text(stringResource(R.string.details_sold_out), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                else -> Text(stringResource(R.string.details_book), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
     }
 }
 
@@ -227,11 +298,17 @@ private val sampleDetails = EventDetailsUi(
 @Preview(widthDp = 390, heightDp = 844)
 @Composable
 private fun EventDetailsPreview() {
-    EventDetailsContent(EventDetailsUiState.Content(sampleDetails), {}, {})
+    EventDetailsContent(EventDetailsUiState.Content(sampleDetails), BookingUiState(), {}, {}, {})
+}
+
+@Preview(widthDp = 390, heightDp = 844)
+@Composable
+private fun EventDetailsSoldOutPreview() {
+    EventDetailsContent(EventDetailsUiState.Content(sampleDetails), BookingUiState(isSoldOut = true), {}, {}, {})
 }
 
 @Preview(widthDp = 390, heightDp = 844)
 @Composable
 private fun EventDetailsNotFoundPreview() {
-    EventDetailsContent(EventDetailsUiState.NotFound, {}, {})
+    EventDetailsContent(EventDetailsUiState.NotFound, BookingUiState(), {}, {}, {})
 }

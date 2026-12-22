@@ -3,6 +3,7 @@ package com.example.campuspass.data
 import com.example.campuspass.data.local.SessionStore
 import com.example.campuspass.data.remote.AuthApi
 import com.example.campuspass.data.remote.LoginResponse
+import com.example.campuspass.data.tickets.TicketDao
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 import java.io.IOException
@@ -37,6 +38,7 @@ sealed interface RegisterResult {
 class AuthRepository(
     private val api: AuthApi,
     private val sessionStore: SessionStore,
+    private val ticketDao: TicketDao,
 ) {
     suspend fun login(email: String, password: String): LoginResult = try {
         val role = saveSession(api.login(email, password))
@@ -70,12 +72,19 @@ class AuthRepository(
         RegisterResult.ServerError
     }
 
-    suspend fun logout() = sessionStore.clear()
+    /** Clears the token AND the saved tickets, so the next person on this phone sees none. */
+    suspend fun logout() {
+        ticketDao.deleteAll()
+        sessionStore.clear()
+    }
 
     /** Saves token + role; returns null if the server's answer is unusable. */
     private suspend fun saveSession(response: LoginResponse): Role? {
         val role = Role.fromApi(response.role) ?: return null
         if (response.token.isBlank()) return null
+        // Tickets left from a previous account (e.g. after a 401) must not show for this one;
+        // My tickets fetches the new user's tickets straight away.
+        ticketDao.deleteAll()
         sessionStore.save(response.token, role)
         return role
     }

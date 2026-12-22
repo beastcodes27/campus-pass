@@ -20,19 +20,21 @@ class EventDateFormatter(locale: Locale = Locale.getDefault()) {
     private val timeFormat = DateTimeFormatter.ofPattern("HH:mm", locale)
     private val upper: (String) -> String = { it.uppercase(locale).removeSuffix(".") }
 
+    /** Day, month and "Fri 09:00 · Main Hall" for a card. */
+    data class CardParts(val day: String, val month: String, val subtitle: String)
+
+    fun cardParts(startsAt: String, venue: String): CardParts {
+        val start = parse(startsAt) ?: return CardParts(day = "–", month = "", subtitle = venue)
+        return CardParts(
+            day = start.format(dayFormat),
+            month = upper(start.format(monthFormat)),
+            subtitle = "${start.format(weekdayTimeFormat)} · $venue",
+        )
+    }
+
     fun toUi(event: EventDto): EventUi {
-        val start = parse(event.startsAt)
-        return if (start == null) {
-            EventUi(event.id, day = "–", month = "", title = event.title, subtitle = event.venue)
-        } else {
-            EventUi(
-                id = event.id,
-                day = start.format(dayFormat),
-                month = upper(start.format(monthFormat)),
-                title = event.title,
-                subtitle = "${start.format(weekdayTimeFormat)} · ${event.venue}",
-            )
-        }
+        val parts = cardParts(event.startsAt, event.venue)
+        return EventUi(event.id, parts.day, parts.month, event.title, parts.subtitle)
     }
 
     fun toDetailsUi(event: EventDetailsDto): EventDetailsUi {

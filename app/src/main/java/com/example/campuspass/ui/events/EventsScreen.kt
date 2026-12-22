@@ -5,13 +5,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,7 +17,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -37,6 +33,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.campuspass.R
 import com.example.campuspass.ui.common.MainBottomBar
 import com.example.campuspass.ui.common.MainTab
+import com.example.campuspass.ui.common.MainTopBar
 import com.example.campuspass.ui.common.StatusBarIcons
 import com.example.campuspass.ui.login.AuthColors
 
@@ -69,7 +66,7 @@ fun EventsContent(
     StatusBarIcons(darkIcons = true)
     Scaffold(
         containerColor = ScreenBackground,
-        topBar = { EventsTopBar(onLogout) },
+        topBar = { MainTopBar(stringResource(R.string.events_title), ScreenBackground, onLogout) },
         bottomBar = { MainBottomBar(selected = MainTab.Events, onSelect = onTabSelected) },
     ) { innerPadding ->
         Box(
@@ -102,34 +99,6 @@ fun EventsContent(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun EventsTopBar(onLogout: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(ScreenBackground)
-            .statusBarsPadding()
-            .padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.events_title),
-            color = AuthColors.Ink,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-        )
-        TextButton(onClick = onLogout) {
-            Text(
-                text = stringResource(R.string.events_logout),
-                color = AuthColors.Blue,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
         }
     }
 }

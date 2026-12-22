@@ -29,6 +29,7 @@ class ApiClient(sessionStore: SessionStore) {
 
     val authApi: AuthApi = retrofit.create(AuthApi::class.java)
     val eventsApi: EventsApi = retrofit.create(EventsApi::class.java)
+    val ticketsApi: TicketsApi = retrofit.create(TicketsApi::class.java)
 
     companion object {
         /**
