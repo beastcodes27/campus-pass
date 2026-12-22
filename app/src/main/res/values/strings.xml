@@ -34,7 +34,18 @@
     <string name="register_error_email_taken">An account with this email already exists. Try logging in.</string>
     <string name="register_error_rejected">Some details were not accepted. Check them and try again.</string>
 
-    <!-- Destinations (placeholders for now) -->
+    <!-- Events -->
     <string name="events_title">Events</string>
+    <string name="events_logout">Log out</string>
+    <string name="events_empty_title">No upcoming events</string>
+    <string name="events_empty_body">New campus events will show up here. Check back soon.</string>
+    <string name="events_error_title">Couldn\'t load events</string>
+    <string name="events_retry">Retry</string>
+    <string name="tab_events">Events</string>
+    <string name="tab_my_tickets">My tickets</string>
+    <string name="details_back">‹ Back</string>
+    <string name="details_placeholder">Event #%1$d</string>
+
+    <!-- Destinations (placeholders for now) -->
     <string name="organiser_home_title">Organiser home</string>
 </resources>

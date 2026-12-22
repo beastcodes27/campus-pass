@@ -33,6 +33,13 @@ class SessionStore(private val context: Context) {
         context.sessionDataStore.edit { it.clear() }
     }
 
+    /** Clears only if [token] is still the stored one, so a fresh login is never wiped. */
+    suspend fun clearIfToken(token: String) {
+        context.sessionDataStore.edit { prefs ->
+            if (prefs[TOKEN] == token) prefs.clear()
+        }
+    }
+
     private companion object {
         val TOKEN = stringPreferencesKey("token")
         val ROLE = stringPreferencesKey("role")

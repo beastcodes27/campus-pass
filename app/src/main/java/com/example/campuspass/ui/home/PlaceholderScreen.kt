@@ -12,10 +12,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.campuspass.ui.common.StatusBarIcons
 
 /** Stand-in until the real Events / Organiser home / Register screens exist. */
 @Composable
 fun PlaceholderScreen(@StringRes title: Int) {
+    StatusBarIcons(darkIcons = false)
     Box(
         modifier = Modifier
             .fillMaxSize()

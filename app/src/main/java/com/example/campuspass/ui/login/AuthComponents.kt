@@ -38,6 +38,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campuspass.R
+import com.example.campuspass.ui.common.StatusBarIcons
 
 /** Shared look for the Log in and Create account screens. */
 object AuthColors {
@@ -55,6 +56,7 @@ fun AuthLayout(
     showTagline: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    StatusBarIcons(darkIcons = false)
     Column(
         modifier = Modifier
             .fillMaxSize()
