@@ -43,8 +43,17 @@
     <string name="events_retry">Retry</string>
     <string name="tab_events">Events</string>
     <string name="tab_my_tickets">My tickets</string>
-    <string name="details_back">‹ Back</string>
-    <string name="details_placeholder">Event #%1$d</string>
+    <!-- Event details -->
+    <string name="details_back">Back</string>
+    <string name="details_date">Date</string>
+    <string name="details_time">Time</string>
+    <string name="details_venue">Venue</string>
+    <string name="details_about">About this event</string>
+    <string name="details_no_description">No description yet.</string>
+    <string name="details_error_title">Couldn\'t load this event</string>
+    <string name="details_not_found_title">Event not found</string>
+    <string name="details_not_found_body">It may have been cancelled or removed.</string>
+    <string name="details_back_to_events">Back to events</string>
 
     <!-- Destinations (placeholders for now) -->
     <string name="organiser_home_title">Organiser home</string>

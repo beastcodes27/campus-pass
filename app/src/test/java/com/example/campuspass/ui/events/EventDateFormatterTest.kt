@@ -1,5 +1,6 @@
 package com.example.campuspass.ui.events
 
+import com.example.campuspass.data.remote.EventDetailsDto
 import com.example.campuspass.data.remote.EventDto
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -29,5 +30,23 @@ class EventDateFormatterTest {
         assertEquals("–", ui.day)
         assertEquals("", ui.month)
         assertEquals("Library", ui.subtitle)
+    }
+
+    @Test
+    fun formatsDetails() {
+        val ui = formatter.toDetailsUi(
+            EventDetailsDto(7, "Freshers' Fair", "2027-01-08 09:00:00", "Main Hall", "  Meet every club.  ")
+        )
+        assertEquals(
+            EventDetailsUi(7, "8", "JAN", "Freshers' Fair", "Friday, 8 January 2027", "09:00", "Main Hall", "Meet every club."),
+            ui,
+        )
+    }
+
+    @Test
+    fun detailsWithoutDescription() {
+        val ui = formatter.toDetailsUi(EventDetailsDto(3, "Quiz", "2027-02-01 19:00:00", "Bar", null))
+        assertEquals("", ui.description)
+        assertEquals("Monday, 1 February 2027", ui.fullDate)
     }
 }

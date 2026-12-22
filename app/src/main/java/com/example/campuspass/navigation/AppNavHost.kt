@@ -9,7 +9,6 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.example.campuspass.CampusPassApp
 import com.example.campuspass.R
 import com.example.campuspass.data.Role
@@ -100,11 +99,9 @@ fun AppNavHost(modifier: Modifier = Modifier) {
         composable<MyTicketsRoute> {
             MyTicketsScreen(onTabSelected = { tab -> navController.navigateToTab(tab) })
         }
-        composable<EventDetailsRoute> { entry ->
-            EventDetailsScreen(
-                eventId = entry.toRoute<EventDetailsRoute>().eventId,
-                onBack = { navController.popBackStack() },
-            )
+        composable<EventDetailsRoute> {
+            // The id travels in the route; EventDetailsViewModel reads it from SavedStateHandle.
+            EventDetailsScreen(onBack = { navController.popBackStack() })
         }
         composable<OrganiserHomeRoute> { PlaceholderScreen(R.string.organiser_home_title) }
     }

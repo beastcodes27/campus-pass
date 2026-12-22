@@ -1,5 +1,6 @@
 package com.example.campuspass.ui.events
 
+import com.example.campuspass.data.remote.EventDetailsDto
 import com.example.campuspass.data.remote.EventDto
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -15,6 +16,8 @@ class EventDateFormatter(locale: Locale = Locale.getDefault()) {
     private val dayFormat = DateTimeFormatter.ofPattern("d", locale)
     private val monthFormat = DateTimeFormatter.ofPattern("MMM", locale)
     private val weekdayTimeFormat = DateTimeFormatter.ofPattern("EEE HH:mm", locale)
+    private val fullDateFormat = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", locale)
+    private val timeFormat = DateTimeFormatter.ofPattern("HH:mm", locale)
     private val upper: (String) -> String = { it.uppercase(locale).removeSuffix(".") }
 
     fun toUi(event: EventDto): EventUi {
@@ -30,6 +33,20 @@ class EventDateFormatter(locale: Locale = Locale.getDefault()) {
                 subtitle = "${start.format(weekdayTimeFormat)} · ${event.venue}",
             )
         }
+    }
+
+    fun toDetailsUi(event: EventDetailsDto): EventDetailsUi {
+        val start = parse(event.startsAt)
+        return EventDetailsUi(
+            id = event.id,
+            day = start?.format(dayFormat) ?: "–",
+            month = start?.let { upper(it.format(monthFormat)) } ?: "",
+            title = event.title,
+            fullDate = start?.format(fullDateFormat) ?: event.startsAt,
+            time = start?.format(timeFormat) ?: "",
+            venue = event.venue,
+            description = event.description?.trim().orEmpty(),
+        )
     }
 
     /** Accepts MySQL "yyyy-MM-dd HH:mm:ss" and ISO "yyyy-MM-ddTHH:mm[:ss]". */
