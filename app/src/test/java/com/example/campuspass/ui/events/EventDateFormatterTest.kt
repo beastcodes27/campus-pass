@@ -49,4 +49,15 @@ class EventDateFormatterTest {
         assertEquals("", ui.description)
         assertEquals("Monday, 1 February 2027", ui.fullDate)
     }
+
+    @Test
+    fun organiserLineIncludesTheDate() {
+        assertEquals("Fri 15 Jan 09:00 · Main Hall", formatter.dateTimeVenue("2027-01-15 09:00:00", "Main Hall"))
+        assertEquals("Main Hall", formatter.dateTimeVenue("not a date", "Main Hall"))
+    }
+
+    @Test
+    fun ticketLineIncludesYear() {
+        assertEquals("Fri 15 Jan 2027, 09:00 · Main Hall", formatter.fullDateTimeVenue("2027-01-15 09:00:00", "Main Hall"))
+    }
 }

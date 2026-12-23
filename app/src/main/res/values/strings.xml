@@ -66,8 +66,25 @@
     <string name="tickets_empty_title">No tickets yet</string>
     <string name="tickets_empty_body">Book a free ticket for any event and it will be saved here.</string>
     <string name="tickets_browse_events">Browse events</string>
-    <string name="ticket_qr_coming">QR code coming soon · ticket code</string>
 
-    <!-- Destinations (placeholders for now) -->
-    <string name="organiser_home_title">Organiser home</string>
+    <!-- Ticket -->
+    <string name="ticket_holder">Ticket holder</string>
+    <string name="ticket_gate_note">Show this code at the gate. It works offline and can be used once.</string>
+    <string name="ticket_qr_description">QR code for this ticket</string>
+    <string name="ticket_not_found_title">Ticket not found</string>
+    <string name="ticket_not_found_body">It is no longer saved on this phone. Open My tickets to refresh your list.</string>
+
+    <!-- Organiser home -->
+    <string name="organiser_title">Your events</string>
+    <string name="organiser_issued">Issued</string>
+    <string name="organiser_scanned">Scanned</string>
+    <string name="organiser_scan">Scan</string>
+    <string name="organiser_progress">%1$d of %2$d tickets scanned</string>
+    <string name="organiser_empty_title">No events yet</string>
+    <string name="organiser_empty_body">Events you organise will appear here with their ticket counts.</string>
+    <string name="organiser_error_title">Couldn\'t load your events</string>
+    <string name="organiser_forbidden_title">Organisers only</string>
+    <string name="organiser_forbidden_body">This page is for event organisers. Log in with an organiser account to see your events.</string>
+    <string name="scanner_placeholder">Scanner\nEvent #%1$d</string>
+
 </resources>
